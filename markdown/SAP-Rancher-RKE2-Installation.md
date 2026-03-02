@@ -1,0 +1,93 @@
+Creating new RKE2 clusters is straightforward  when using {rancher}.
+
+Navigate to the home menu of your {rancher} instance and click the **Create** button on the right side of the screen, as shown below:
+
+![title=Rancher home menu](SAP-Rancher-Main-Create.png)
+
+The window displays the available options for creating new Kubernetes clusters.
+Make sure the toggle button on the right side of the screen is set to **RKE2/K3s**, as shown below:
+
+![title=Rancher RKE version selection](SAP-Rancher-Create-RKE-Version.png)
+
+# tag::install-rke2-custom[]
+If you want to create Kubernetes clusters on existing (virtual) machines, select the **Custom** option at the very bottom, 
+as shown in the image below:
+
+![title=Rancher create custom cluster](SAP-Rancher-Create-Custom.png)
+
+Next, a window will appear where you can configure your Kubernetes cluster. It will look similar to the image below:
+
+![title=Rancher create custom cluster config](SAP-Rancher-Create-Config.png)
+
+Here, you need to name the cluster. The name will only be used within {rancher}. It will not affect your workloads.
+In the next step, make sure you select a Kubernetes version that is supported by the workload you want to deploy.
+
+<?pdfpagebreak?>
+
+If you do not have any further requirements to Kubernetes, you can click the **Create** button at the very bottom.
+In any other cases, talk to your administrators before making adjustments.
+
+After you clicked **Create**, you should see a screen similar to the below:
+
+![title=Rancher create registration](SAP-Rancher-Create-Register.png)
+
+Now, in a first step, select the roles your node(s) should receive.
+A common high availability setup holds:
+
+* 3 x etcd / control plane nodes
+* 3 x worker nodes
+
+The next step is to copy the registration command to the target machines' shell and execute it.
+If your {rancher} instance holds a self-signed certificate, make sure to activate the text bar holding the registration command in the check box below.
+
+You can run the command on all nodes in parallel. You do not need to wait until a single node is down.
+When all machines are registered, you can see the cluster status at the top, changing from "updating" to "active".
+At this point in time, your Kubernetes cluster is ready to be used.
+# end::install-rke2-custom[]
+
+<a name="installRKE2Harvester"></a># tag::install-rke2-harvester[]
+If you want to create Kubernetes clusters using {harvester} to spin up the virtual machines, select the **Harvester** option in the section "Provision new nodes and create a cluster using RKE2/K3s" as shown below:
+
+![title=Rancher create harvester cluster](SAP-Rancher-Create-Harvester.png)
+
+If you have not created a cloud credential yet, you will see a screen like this:
+
+![title=Rancher create harvester cloud credential](SAP-Rancher-Create-Harvester-CloudCredential.png)
+
+You should now see a screen with the header **Cluster: Create Harvester**.
+
+![title=Rancher create harvester landing](SAP-Rancher-Create-Harvester-Landing.png)
+
+Configure the cluster according to your requirements.
+For a highly available setup, we recommend using at least:
+
+* 3 x etcd / control plane nodes
+* 3 x worker nodes
+
+To do this, configure one pool of machines with a **Machine Count** of 3 and select only **etcd** and **Control Plane** for the roles.
+Next, create another pool of machines by clicking on the **+** sign at the bottom of the **Machine Pools** section.
+
+![title=Rancher create harvester add group](SAP-Rancher-Create-Harvester-Add-Group.png)
+
+For this second pool, also set the **Machine Count** to 3 and select only **Worker** for the roles.
+
+At the bottom of the page, you will find the Kubernetes-related options:
+
+![title=Rancher create harvester k8s config](SAP-Rancher-Create-Harvester-Cluster-Configuration.png)
+
+For a very basic configuration, it is sufficient to adjust the **Kubernetes Version** according to your requirements and 
+ensure that **harvester** is selected as the **Cloud Provider** .
+When you have completed your Kubernetes-related configuration, click the **Create** button, and your Kubernetes cluster 
+will be created on automatically provisioned virtual machines in {harvester}.
+
+After clicking **Create**, you should be redirected to the cluster management view, where your defined cluster will appear. 
+It may look like the below:
+
+![Kubernetes Cluster](SAP-EIC-Harvester-Cluster-Created.png)
+
+For more insights into the deployment, you can click on the name of the specified cluster, 
+which will redirect you to an overview like the one below:
+
+![Cluster Provisioning State Overview](SAP-EIC-Harvester-Cluster-Provisioning-State.png)
+
+# end::install-rke2-harvester[]

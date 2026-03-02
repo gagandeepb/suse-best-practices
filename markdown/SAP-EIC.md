@@ -1,0 +1,35 @@
+### Prerequisites
+
+* Get a BTP account.
+* Get a subscription for SAP Integration Suite.
+
+The **Solutions** tab shows all available solutions.
+
+### Adding an Edge Node in {sis}
+
+* Open the SAP Integration Suite Portal.
+* Activate the {eic} runtime (Integration Suite Portal: **Settings** -> **Runtime**).
+* Follow the link to the Edge Lifcycle Management.
+* Add an Edge Node by clicking the **Add** button.
+* Enter a name for the Edge Node and select the **Provider Type** -> **Generic**.
+  * For a production environment, tick the **High Availabilty Mode**.
+  * Click the **Step 2** button to continue.
+* When you enable logging, follow the process at //TODO link to SAP docs.
+* When setting up a production environment, enable the local container registry.
+* When you require a proxy, enable the HTTPS proxy option in step 4.
+* Verify everything is configured as required and click the **Add Edge Node** button at the bottom right.
+* In the next screen you need to upload the _kubeconfig_ of your RKE2 cluster.
+* Enter a password for the Edge Node cluster.
+* Download the _bootstrap_ file.
+* Download the ELM.
+* Execute the ELM.
+* Enter the password you entered previously. 
+* Wait until the node appears as "ready" in the SAP ELM portal.
+* Click **Deploy Solution**.
+* Select the Edge Integration Cell solution and version you want.
+  * The **Default Virtual Host** defines where the {eic} will be reachable (DNS name).
+  * The **Default Virtual Host Key Alias** defines which key of the SAP Integration suite should be used.
+* Click **Next Step**.
+* You can now see the dependencies that will be deployed. Click **Next Step**.
+* 
+* Click **Istio** -> **LoadBalancer**. Select **Other**.
